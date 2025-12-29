@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | My Own Days</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00f5ff;
+            --purple: #a870e8;
+            --royal-blue: #4361ee;
+            --bg-black: #020617;
+            --input-light: #eef4ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Lexend', sans-serif; }
+
+        body {
+            background-color: var(--bg-black);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- DYNAMIC BACKGROUND --- */
+        .orb {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.3;
+            animation: move 20s infinite alternate;
+        }
+        .orb-1 { background: var(--purple); top: -10%; left: -10%; }
+        .orb-2 { background: var(--cyan); bottom: -10%; right: -10%; animation-delay: -5s; }
+
+        @keyframes move {
+            from { transform: translate(0, 0); }
+            to { transform: translate(80px, 40px); }
+        }
+
+        /* --- HEADER SECTION --- */
+        .header-container {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .logo-box {
+            width: 14px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--cyan), var(--royal-blue));
+            border-radius: 4px;
+        }
+
+        .brand-text {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: linear-gradient(to bottom, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 50px;
+            color: var(--cyan);
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* --- LOGIN CARD --- */
+        .glass-card {
+            width: 90%;
+            max-width: 400px;
+            padding: 50px 40px;
+            background: rgba(10, 15, 30, 0.8);
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+            z-index: 10;
+        }
+
+        .input-group { margin-bottom: 25px; }
+
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 20px 25px;
+            background: var(--input-light);
+            border: none;
+            border-radius: 30px;
+            color: #1e293b;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        /* --- THE SIGN IN BUTTON --- */
+        .btn-signin {
+            width: 100%;
+            padding: 22px;
+            border: none;
+            border-radius: 30px;
+            background: #ffffff;
+            color: #000000;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-signin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .footer-text a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <header class="header-container">
+        <div class="logo-row">
+            <div class="logo-box"></div>
+            <h1 class="brand-text">My Own Days</h1>
+        </div>
+        <div class="date-pill">
+            <span>📅</span>
+            <span>29 / 12 / 2025</span>
+        </div>
+    </header>
+
+    <main class="glass-card">
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="user" placeholder="admin" value="admin">
+        </div>
+        
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="pass" placeholder="••••••••" value="admin12">
+        </div>
+
+        <div class="options-row">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" checked style="width: 16px; height: 16px;"> Remember me
+            </label>
+            <a href="#" style="color: #94a3b8; text-decoration: none;">Forgot Password?</a>
+        </div>
+
+        <button class="btn-signin" onclick="handleLogin()">Sign In</button>
+
+        <p class="footer-text">
+            New here? <a href="#">Create Account</a>
+        </p>
+    </main>
+
+    <script>
+        function handleLogin() {
+            const user = document.getElementById('user').value;
+            const pass = document.getElementById('pass').value;
+
+            if (user === 'admin' && pass === 'admin12') {
+                document.body.style.opacity = '0';
+                document.body.style.transition = '0.5s';
+                setTimeout(() => { window.location.href = 'routine.html'; }, 500);
+            } else {
+                alert("Incorrect login details.");
+            }
+        }
+    </script>
+</body>
+</html>

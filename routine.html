@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Own Days | Data Entry & History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00f5ff;
+            --royal-blue: #4361ee;
+            --bg-black: #020617;
+            --card-glass: rgba(10, 15, 30, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Lexend', sans-serif; }
+        body { background-color: var(--bg-black); color: white; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; }
+        
+        /* Header */
+        .brand-text { font-size: 2.6rem; font-weight: 800; background: linear-gradient(to bottom, #ffffff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 30px; }
+
+        .work-container { width: 100%; max-width: 1100px; background: var(--card-glass); border-radius: 30px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); }
+
+        /* Navigation */
+        .tab-menu { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; }
+        .tab-btn { background: none; border: none; color: #64748b; font-size: 0.9rem; font-weight: 700; cursor: pointer; padding: 12px 20px; transition: 0.3s; border-radius: 12px; }
+        .tab-btn.active { color: var(--cyan); background: rgba(0, 245, 255, 0.08); border-bottom: 2px solid var(--cyan); }
+
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        /* Form Styling */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; color: var(--cyan); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px; }
+        .modern-input { width: 100%; background: rgba(2, 6, 23, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 15px; color: white; outline: none; font-size: 1rem; }
+        .note-editor { min-height: 200px; }
+
+        /* Calendar & History View */
+        .history-layout { display: grid; grid-template-columns: 300px 1fr; gap: 30px; }
+        .calendar-sidebar { max-height: 600px; overflow-y: auto; padding-right: 10px; }
+        .month-box { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 20px; margin-bottom: 15px; }
+        .day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
+        .day-btn { font-size: 0.7rem; padding: 5px; cursor: pointer; text-align: center; border-radius: 5px; color: #64748b; }
+        .day-btn.has-data { color: var(--cyan); font-weight: 800; border: 1px solid rgba(0, 245, 255, 0.3); }
+        .day-btn:hover { background: var(--cyan); color: black; }
+
+        /* Media Display */
+        .image-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-top: 10px; }
+        .img-thumb { aspect-ratio: 1; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+        .img-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Updated Button Style */
+        .btn-save { width: 100%; background: white; color: black; padding: 16px; border-radius: 50px; border: none; font-weight: 800; cursor: pointer; margin-top: 20px; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1rem; }
+        .btn-save:hover { background: var(--cyan); box-shadow: 0 0 25px rgba(0, 245, 255, 0.5); transform: translateY(-2px); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <h1 class="brand-text">My Own Days</h1>
+
+    <main class="work-container">
+        <nav class="tab-menu">
+            <button class="tab-btn active" onclick="openTab(event, 'entryTab')">📥 ENTRY FORM</button>
+            <button class="tab-btn" onclick="openTab(event, 'historyTab')">📅 VIEW HISTORY</button>
+            <button class="tab-btn" onclick="openTab(event, 'previewTab')">✨ LIVE PREVIEW</button>
+        </nav>
+
+        <div id="entryTab" class="tab-content active">
+            <h2 id="current-entry-date" style="margin-bottom: 20px; font-size: 1.2rem;">Today: Select Date in History to Change</h2>
+            
+            <div class="form-group">
+                <label>Daily Routine Log</label>
+                <div id="routineInput" class="modern-input note-editor" contenteditable="true" oninput="syncPreview()"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Media Uploads</label>
+                <input type="file" id="mediaInput" multiple accept="image/*" style="display: none;" onchange="handleMedia(event)">
+                <button class="modern-input" style="cursor: pointer; text-align: center; border: 2px dashed rgba(0,245,255,0.2);" onclick="document.getElementById('mediaInput').click()">
+                    + Click to Add Images
+                </button>
+                <div id="entryImageGrid" class="image-preview-grid"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Daily Goal</label>
+                <input type="text" id="goalInput" class="modern-input" placeholder="What is your main objective?" oninput="syncPreview()">
+            </div>
+
+            <button class="btn-save" onclick="saveData()">💾 SAVE CHANGES</button>
+        </div>
+
+        <div id="historyTab" class="tab-content">
+            <div class="history-layout">
+                <div class="calendar-sidebar" id="calendarContainer">
+                    </div>
+                <div class="display-area">
+                    <h2 id="history-date-title" style="color: var(--cyan); margin-bottom: 20px;">Select a date from the left</h2>
+                    <div id="historyContent">
+                        <div class="form-group">
+                            <label>Saved Routine</label>
+                            <div id="histRoutine" class="modern-input" style="min-height: 100px; background: rgba(255,255,255,0.02);"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Saved Media</label>
+                            <div id="histMedia" class="image-preview-grid"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Saved Goal</label>
+                            <div id="histGoal" class="modern-input" style="background: rgba(255,255,255,0.02);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="previewTab" class="tab-content">
+            <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid var(--cyan);">
+                <h3 style="margin-bottom: 20px; border-bottom: 1px solid rgba(0,245,255,0.2); padding-bottom: 10px;">Format Preview</h3>
+                <div id="previewDisplay"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let activeKey = new Date().toISOString().split('T')[0]; 
+
+        function openTab(evt, name) {
+            document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById(name).classList.add("active");
+            if(evt) evt.currentTarget.classList.add("active");
+        }
+
+        function generateCalendar() {
+            const container = document.getElementById('calendarContainer');
+            container.innerHTML = "";
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            
+            months.forEach((m, idx) => {
+                const box = document.createElement('div');
+                box.className = 'month-box';
+                box.innerHTML = `<div style="text-align:center; font-weight:800; color:var(--cyan)">${m} 2025</div>`;
+                const grid = document.createElement('div');
+                grid.className = 'day-grid';
+                
+                for(let i=1; i<=31; i++) {
+                    const key = `2025-${(idx+1).toString().padStart(2,'0')}-${i.toString().padStart(2,'0')}`;
+                    const d = document.createElement('div');
+                    d.innerText = i;
+                    d.className = 'day-btn';
+                    if(localStorage.getItem('data_'+key)) d.classList.add('has-data');
+                    
+                    d.onclick = () => loadHistory(key);
+                    grid.appendChild(d);
+                }
+                box.appendChild(grid);
+                container.appendChild(box);
+            });
+        }
+
+        function handleMedia(event) {
+            const grid = document.getElementById('entryImageGrid');
+            for (let file of event.target.files) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    grid.innerHTML += `<div class="img-thumb"><img src="${e.target.result}"></div>`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveData() {
+            const data = {
+                routine: document.getElementById('routineInput').innerHTML,
+                goal: document.getElementById('goalInput').value,
+                images: document.getElementById('entryImageGrid').innerHTML
+            };
+            localStorage.setItem('data_' + activeKey, JSON.stringify(data));
+            alert("Changes Saved for " + activeKey);
+            generateCalendar();
+        }
+
+        function loadHistory(key) {
+            activeKey = key;
+            const raw = localStorage.getItem('data_' + key);
+            const dateLabel = document.getElementById('current-entry-date');
+            const histTitle = document.getElementById('history-date-title');
+            
+            dateLabel.innerText = "Editing Entry for: " + key;
+            histTitle.innerText = "Data for: " + key;
+
+            if(raw) {
+                const data = JSON.parse(raw);
+                document.getElementById('histRoutine').innerHTML = data.routine;
+                document.getElementById('histGoal').innerText = data.goal;
+                document.getElementById('histMedia').innerHTML = data.images;
+                
+                document.getElementById('routineInput').innerHTML = data.routine;
+                document.getElementById('goalInput').value = data.goal;
+                document.getElementById('entryImageGrid').innerHTML = data.images;
+            } else {
+                document.getElementById('histRoutine').innerText = "No data found.";
+                document.getElementById('histGoal').innerText = "";
+                document.getElementById('histMedia').innerHTML = "";
+                document.getElementById('routineInput').innerHTML = "";
+                document.getElementById('goalInput').value = "";
+                document.getElementById('entryImageGrid').innerHTML = "";
+            }
+        }
+
+        function syncPreview() {
+            const routine = document.getElementById('routineInput').innerHTML;
+            const goal = document.getElementById('goalInput').value;
+            document.getElementById('previewDisplay').innerHTML = `
+                <p><strong>GOAL:</strong> ${goal}</p>
+                <hr style="margin:10px 0; opacity:0.1">
+                <p>${routine}</p>
+            `;
+        }
+
+        window.onload = generateCalendar;
+    </script>
+</body>
+</html>

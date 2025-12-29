@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>It's Your Dream — My Life System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #1a2a6c, #0f0c29);
+  overflow: hidden;
+  color: white;
+}
+
+/* animated stars */
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.card {
+  max-width: 900px;
+  padding: 70px 50px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+  animation: rise 1.6s ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  background: linear-gradient(90deg, #00f5ff, #ff3cac);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 18px;
+  opacity: 0.85;
+  line-height: 1.7;
+  margin-bottom: 50px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.stat h2 {
+  font-size: 42px;
+  color: #00f5ff;
+}
+
+.stat span {
+  font-size: 13px;
+  opacity: 0.7;
+  letter-spacing: 2px;
+}
+
+button {
+  padding: 20px 60px;
+  font-size: 18px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #00f5ff, #ff3cac);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 40px #ff3cac;
+}
+
+footer {
+  margin-top: 35px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="hero">
+  <div class="card">
+    <h1>IT'S YOUR DREAM</h1> 
+    <p class="subtitle">
+      One life.<br>
+      One vision.<br>
+      The ultimate system to turn your dreams into reality every single day.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><h2>365</h2><span>DAYS</span></div>
+      <div class="stat"><h2>DREAM</h2><span>LIFESTYLE</span></div> 
+      <div class="stat"><h2>∞</h2><span>POSSIBILITY</span></div>
+    </div>
+
+    <button onclick="enter()">MAKE IT HAPPEN</button> 
+    <footer>Built for your vision • Designed for growth</footer>
+  </div>
+</div>
+
+<script>
+function enter() {
+  window.location.href = "routine.html";
+}
+
+/* stars animation */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let w, h, stars;
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  stars = Array.from({length: 120}, () => ({
+    x: Math.random()*w,
+    y: Math.random()*h,
+    r: Math.random()*1.5,
+    s: Math.random()*0.5 + 0.2
+  }));
+}
+window.onresize = resize;
+resize();
+
+function draw() {
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "white";
+  stars.forEach(st => {
+    ctx.beginPath();
+    ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+    ctx.fill();
+    st.y += st.s;
+    if(st.y > h) st.y = 0;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
